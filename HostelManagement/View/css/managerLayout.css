@@ -1,0 +1,305 @@
+/* =========================================================
+   managerLayout.css
+   Shob manager page e common: reset, sidebar, layout,
+   form, button, message, table
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Page layout ---------- */
+.dashboard-body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #12304a;
+  color: #fff;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-size: 21px;
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a,
+.logout {
+  color: #fff;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 6px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #2563eb;
+}
+
+.logout {
+  margin-top: auto;
+  background-color: #b91c1c;
+  text-align: center;
+}
+
+.logout:hover {
+  background-color: #991b1b;
+}
+
+/* ---------- Management page card ---------- */
+.management-page {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.management-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.management-header h1 {
+  color: #12304a;
+  margin-bottom: 8px;
+}
+
+.management-header p {
+  color: #64748b;
+}
+
+.form-section h2,
+.records-section h2 {
+  text-align: center;
+  color: #172b4d;
+  margin-bottom: 25px;
+}
+
+/* ---------- Form ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #172b4d;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input[readonly] {
+  background: #eef2f7;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Buttons ---------- */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.action-buttons button {
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-buttons button:hover {
+  background: #1d4ed8;
+}
+
+.action-buttons .delete-btn {
+  background: #dc2626;
+}
+
+.action-buttons .delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* ---------- Message (Controller class set korbe: success / error) ---------- */
+.message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- Records table ---------- */
+.records-section {
+  margin-top: 35px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #14334d;
+  color: #fff;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.row-button {
+  padding: 7px 12px;
+  margin: 2px;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.edit-button {
+  background: #0d9488;
+}
+
+.edit-button:hover {
+  background: #0f766e;
+}
+
+.delete-button {
+  background: #dc2626;
+}
+
+.delete-button:hover {
+  background: #b91c1c;
+}
+
+.empty-message {
+  padding: 15px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .dashboard-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .logout {
+    margin-top: 20px;
+  }
+
+  .dashboard-main {
+    padding: 15px;
+  }
+
+  .management-page {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}

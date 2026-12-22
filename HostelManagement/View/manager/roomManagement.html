@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management</title>
+
+    <link rel="stylesheet" href="css/managerLayout.css">
+    <link rel="stylesheet" href="css/roomManagement.css">
+
+    <script src="../../Controller/manager/managerCommon.js" defer></script>
+    <script src="../../Controller/manager/roomManagement.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Hostel Manager</h2>
+
+        <nav>
+            <a href="managerDashboard.html">Dashboard</a>
+            <a href="studentManagement.html">Students</a>
+            <a href="roomManagement.html" class="active">Rooms</a>
+            <a href="paymentManagement.html">Payments</a>
+        </nav>
+
+        <a href="../login.html" id="logoutBtn" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+        <div class="management-page">
+
+            <header class="management-header">
+                <h1>Room Management</h1>
+                <p>Manage room information.</p>
+            </header>
+
+            <!-- Room Information Form -->
+            <section class="form-section">
+                <h2>Room Information</h2>
+
+                <form id="roomForm" novalidate>
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="room_id">Room ID</label>
+                            <input type="text" id="room_id" name="room_id"
+                                   placeholder="Enter Room ID" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room_number">Room Number</label>
+                            <input type="text" id="room_number" name="room_number"
+                                   placeholder="Enter Room Number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="building">Building / Block</label>
+                            <input type="text" id="building" name="building"
+                                   placeholder="Enter Building or Block" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="floor_number">Floor Number</label>
+                            <input type="number" id="floor_number" name="floor_number"
+                                   placeholder="Enter Floor Number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room_type">Room Type</label>
+                            <select id="room_type" name="room_type" required>
+                                <option value="">Select Room Type</option>
+                                <option value="Single">Single</option>
+                                <option value="Double">Double</option>
+                                <option value="Triple">Triple</option>
+                                <option value="Shared">Shared</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="room_status">Room Status</label>
+                            <select id="room_status" name="room_status" required>
+                                <option value="">Select Room Status</option>
+                                <option value="Available">Available</option>
+                                <option value="Full">Full</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" id="addRoom">Add Room</button>
+                        <button type="button" id="viewRooms">View Rooms</button>
+                        <button type="button" id="updateRoom">Update Room</button>
+                        <button type="button" id="deleteRoom" class="delete-btn">Delete Room</button>
+                    </div>
+                </form>
+
+                <div id="roomMessage" class="message" role="status" aria-live="polite"></div>
+            </section>
+
+            <!-- Room Records Table -->
+            <section id="roomRecordsSection" class="records-section" hidden>
+                <h2>Room Records</h2>
+
+                <div class="table-wrapper">
+                    <table class="data-table" id="roomTable">
+                        <thead>
+                            <tr>
+                                <th>Room ID</th>
+                                <th>Room Number</th>
+                                <th>Building / Block</th>
+                                <th>Floor</th>
+                                <th>Room Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomTableBody"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyRooms" class="empty-message" hidden>
+                    No room records found.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

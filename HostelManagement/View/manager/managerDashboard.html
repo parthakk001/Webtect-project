@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manager Dashboard</title>
+
+    <link rel="stylesheet" href="css/managerLayout.css" />
+    <link rel="stylesheet" href="css/managerDashboard.css" />
+
+    <script src="../../Controller/manager/managerCommon.js" defer></script>
+    <script src="../../Controller/manager/managerDashboard.js" defer></script>
+  </head>
+
+  <body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Hostel Manager</h2>
+
+      <nav>
+        <a href="managerDashboard.html" class="active">Dashboard</a>
+        <a href="studentManagement.html">Students</a>
+        <a href="roomManagement.html">Rooms</a>
+        <a href="paymentManagement.html">Payments</a>
+      </nav>
+
+      <a href="../login.html" id="logoutBtn" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <h1>Manager Dashboard</h1>
+        <p>Welcome to your hostel management panel.</p>
+      </header>
+
+      <!-- Live numbers: managerDashboard.js ekhane value boshabe -->
+      <section class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Students</span>
+          <span class="stat-value" id="totalStudents">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Total Rooms</span>
+          <span class="stat-value" id="totalRooms">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Available Rooms</span>
+          <span class="stat-value" id="availableRooms">0</span>
+        </div>
+
+        <div class="stat-card warning">
+          <span class="stat-label">Pending Dues</span>
+          <span class="stat-value" id="pendingDues">0</span>
+        </div>
+      </section>
+
+      <p
+        id="dashboardMessage"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <!-- Module shortcuts -->
+      <section class="summary-cards">
+        <div class="summary-card">
+          <h3>Student Management</h3>
+          <p>Manage student records and information.</p>
+          <a href="studentManagement.html" class="enter-btn">Enter</a>
+        </div>
+
+        <div class="summary-card">
+          <h3>Room Management</h3>
+          <p>Manage rooms, bed capacity and availability.</p>
+          <a href="roomManagement.html" class="enter-btn">Enter</a>
+        </div>
+
+        <div class="summary-card">
+          <h3>Payment Management</h3>
+          <p>Manage student fees and outstanding dues.</p>
+          <a href="paymentManagement.html" class="enter-btn">Enter</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
