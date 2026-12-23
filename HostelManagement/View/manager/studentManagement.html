@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+
+    <link rel="stylesheet" href="css/managerLayout.css">
+    <link rel="stylesheet" href="css/studentManagement.css">
+
+    <script src="../../Controller/manager/managerCommon.js" defer></script>
+    <script src="../../Controller/manager/studentManagement.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Hostel Manager</h2>
+
+        <nav>
+            <a href="managerDashboard.html">Dashboard</a>
+            <a href="studentManagement.html" class="active">Students</a>
+            <a href="roomManagement.html">Rooms</a>
+            <a href="paymentManagement.html">Payments</a>
+        </nav>
+
+        <a href="../login.html" id="logoutBtn" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+        <div class="management-page">
+
+            <header class="management-header">
+                <h1>Student Management</h1>
+                <p>Manage student records and information.</p>
+            </header>
+
+            <!-- Student Information Form -->
+            <section class="form-section">
+                <h2>Student Information</h2>
+
+                <form id="studentForm" novalidate>
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="student_id">Student ID</label>
+                            <input type="text" id="student_id" name="student_id"
+                                   placeholder="Enter Student ID" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="full_name">Full Name</label>
+                            <input type="text" id="full_name" name="full_name"
+                                   placeholder="Enter Full Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="Enter Email Address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="Enter Phone Number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" name="department"
+                                   placeholder="Enter Department">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admission_date">Admission Date</label>
+                            <input type="date" id="admission_date" name="admission_date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guardian_name">Guardian Name</label>
+                            <input type="text" id="guardian_name" name="guardian_name"
+                                   placeholder="Enter Guardian Name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guardian_phone">Guardian Phone</label>
+                            <input type="tel" id="guardian_phone" name="guardian_phone"
+                                   placeholder="Enter Guardian Phone">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="3"
+                                      placeholder="Enter Student Address"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" id="addStudent">Add Student</button>
+                        <button type="button" id="viewStudents">View Students</button>
+                        <button type="button" id="updateStudent">Update Student</button>
+                        <button type="button" id="deleteStudent" class="delete-btn">Delete Student</button>
+                    </div>
+                </form>
+
+                <div id="message" class="message" role="status" aria-live="polite"></div>
+            </section>
+
+            <!-- Student Records Table -->
+            <section class="records-section" id="recordsSection" hidden>
+                <h2>Student Records</h2>
+
+                <div class="table-wrapper">
+                    <table class="data-table" id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Gender</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No student records found.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

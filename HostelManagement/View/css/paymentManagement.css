@@ -1,0 +1,38 @@
+/* =========================================================
+   paymentManagement.css  (shudhu paymentManagement.html er jonno)
+   ========================================================= */
+
+#paymentTable {
+  min-width: 1000px;
+}
+
+#paymentTable th,
+#paymentTable td {
+  white-space: nowrap;
+  padding: 12px 10px;
+}
+
+#paymentCount {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+/* Payment status badge (Controller row render er somoy class dibe) */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-paid    { background: #dcfce7; color: #166534; }
+.status-partial { background: #fef3c7; color: #92400e; }
+.status-pending { background: #fee2e2; color: #991b1b; }
+
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+}
