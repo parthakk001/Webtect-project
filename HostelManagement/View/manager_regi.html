@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manager Registration</title>
+    <title>Registration</title>
 
     <style>
         * {
@@ -132,10 +132,10 @@
 
     <div class="register-box">
 
-        <h1>Manager Registration</h1>
+        <h1 id="pageTitle">Registration</h1>
         <p class="subtitle">Create your account for the Hostel Management System.</p>
 
-        <form onsubmit="return validateForm()">
+        <form id="registerForm" novalidate>
 
             <label for="fullname">Full Name</label>
             <input type="text" id="fullname" placeholder="Enter your full name">
@@ -153,8 +153,8 @@
                 <span><input type="radio" name="gender" id="other"><label for="other">Other</label></span>
             </div>
 
-            <label for="username">Username</label>
-            <input type="text" id="username" placeholder="Choose a username">
+            <label for="username" id="idLabel">User ID</label>
+            <input type="text" id="username" placeholder="Choose your ID">
 
             <label for="password">Password</label>
             <input type="password" id="password" placeholder="Enter your password">
@@ -175,11 +175,11 @@
         </form>
 
         <div class="login-links">
-            <a href="ml.html">Back to Login</a>
+            <a id="loginLink" href="first.html">Back to Login</a>
         </div>
 
     </div>
 
-    <script src="main.js"></script>
+    <script src="../Controller/register.js"></script>
 </body>
 </html>

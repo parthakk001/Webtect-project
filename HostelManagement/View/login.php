@@ -171,6 +171,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <button type="submit">Login</button>
         </form>
 
+        <a class="back-link" href="manager_regi.html?role=<?= e($role) ?>">No account? Register</a>
         <a class="back-link" href="first.html">Back to Home</a>
 
     </div>
