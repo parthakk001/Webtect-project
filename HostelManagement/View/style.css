@@ -1,0 +1,783 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+header {
+  background-color: #12304a;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+main {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+main h2 {
+  margin-bottom: 30px;
+}
+
+.user-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.user-card {
+  background-color: white;
+  width: 280px;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #00000015;
+}
+
+.user-card h3 {
+  margin-bottom: 15px;
+}
+
+.user-card p {
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.user-card a {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+}
+
+.user-card a:hover {
+  background-color: #1d4ed8;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  color: #64748b;
+}
+
+/* Manager Login Page */
+
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #eaf0f6;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background-color: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000020;
+}
+
+.login-box h1 {
+  text-align: center;
+  color: #12304a;
+  margin-bottom: 12px;
+}
+
+.login-box p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-box label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.login-box input {
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #2563eb;
+}
+
+.login-box button {
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.login-box button:hover {
+  background-color: #1d4ed8;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* Manager Dashboard */
+
+.dashboard-body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #12304a;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-size: 21px;
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a,
+.logout {
+  color: white;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 6px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #2563eb;
+}
+
+.logout {
+  margin-top: auto;
+  background-color: #b91c1c;
+  text-align: center;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.dashboard-header {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.dashboard-header h1 {
+  margin-bottom: 10px;
+  color: #12304a;
+}
+
+.dashboard-header p {
+  color: #64748b;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  flex: 1 1 200px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.summary-card h3 {
+  color: #12304a;
+  margin-bottom: 15px;
+}
+
+.summary-card p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.summary-card a,
+.action-links a {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 5px;
+  margin: 4px;
+}
+
+.summary-card a:hover,
+.action-links a:hover {
+  background-color: #1d4ed8;
+}
+
+.management-section {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #00000010;
+  scroll-margin-top: 20px;
+}
+
+.management-section h2 {
+  color: #12304a;
+  margin-bottom: 12px;
+}
+
+.management-section p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.action-links {
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .logout {
+    margin-top: 20px;
+  }
+
+  .dashboard-main {
+    padding: 15px;
+  }
+}
+
+/* Student Login Page */
+
+.student-login {
+  border-top: 5px solid #0d9488;
+}
+
+.student-login h1 {
+  color: #0f766e;
+}
+
+.student-login input:focus {
+  border-color: #0d9488;
+}
+
+.student-login button {
+  background-color: #0d9488;
+}
+
+.student-login button:hover {
+  background-color: #0f766e;
+}
+
+/* Student Dashboard */
+
+.student-sidebar {
+  background-color: #134e4a;
+}
+
+.student-sidebar nav a:hover,
+.student-sidebar nav a.active {
+  background-color: #0d9488;
+}
+
+.student-header {
+  border-left: 5px solid #0d9488;
+}
+
+.student-header h1 {
+  color: #0f766e;
+}
+
+.student-info {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.student-info p {
+  background-color: #f1f5f9;
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.paid-status {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.complaint-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.complaint-form label {
+  font-weight: bold;
+  color: #334155;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.complaint-form input:focus,
+.complaint-form select:focus,
+.complaint-form textarea:focus {
+  outline: none;
+  border-color: #0d9488;
+}
+
+.complaint-form textarea {
+  resize: vertical;
+}
+
+.complaint-form button {
+  padding: 12px;
+  background-color: #0d9488;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.complaint-form button:hover {
+  background-color: #0f766e;
+}
+
+/* Staff Login Page */
+
+.staff-login {
+  border-top: 5px solid #d97706;
+}
+
+.staff-login h1 {
+  color: #92400e;
+}
+
+.staff-login input:focus {
+  border-color: #d97706;
+}
+
+.staff-login button {
+  background-color: #d97706;
+}
+
+.staff-login button:hover {
+  background-color: #b45309;
+}
+
+/* Staff Dashboard */
+
+.staff-sidebar {
+  background-color: #78350f;
+}
+
+.staff-sidebar nav a:hover,
+.staff-sidebar nav a.active {
+  background-color: #d97706;
+}
+
+.staff-header {
+  border-left: 5px solid #d97706;
+}
+
+.staff-header h1 {
+  color: #92400e;
+}
+
+.staff-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.staff-info p {
+  background-color: #fff7ed;
+  padding: 14px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.pending-status {
+  color: #b45309;
+  font-weight: bold;
+}
+
+.staff-sidebar .logout {
+  background-color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .staff-sidebar {
+    width: 100%;
+  }
+}
+
+/* ===== Student portal pages (moved here from the inline <style> blocks) ===== */
+
+.student-page-heading {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  border-left: 5px solid #0d9488;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.student-page-heading h1 {
+  color: #0f766e;
+  margin-bottom: 8px;
+}
+
+.student-panel {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.student-panel h2 {
+  color: #134e4a;
+  margin-bottom: 15px;
+}
+
+.student-id-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.student-id-row input,
+.student-panel input,
+.student-panel select,
+.student-panel textarea {
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  max-width: 100%;
+}
+
+.student-id-row button,
+.student-panel button {
+  background: #0d9488;
+  color: #fff;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.student-id-row button:hover,
+.student-panel button:hover {
+  background: #0f766e;
+}
+
+.student-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.student-info p {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.student-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  margin-top: 15px;
+}
+
+.student-table th,
+.student-table td {
+  border: 1px solid #ddd;
+  padding: 11px;
+  text-align: left;
+}
+
+.student-table th {
+  background: #134e4a;
+  color: #fff;
+}
+
+.student-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.student-message {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.student-message:empty {
+  display: none;
+}
+
+.student-message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.student-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.student-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.student-form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.student-form-grid label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.student-form-grid input,
+.student-form-grid select,
+.student-form-grid textarea {
+  width: 100%;
+}
+
+.stat-cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #f0fdfa;
+  padding: 18px;
+  border-radius: 8px;
+  flex: 1 1 150px;
+}
+
+.stat-card h3 {
+  color: #0f766e;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  font-size: 22px;
+  font-weight: bold;
+  color: #134e4a;
+}
+
+.empty-note {
+  padding: 15px;
+  color: #64748b;
+}
+
+.char-count {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+}
+
+@media (max-width: 700px) {
+  .student-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-form-grid .full {
+    grid-column: auto;
+  }
+
+  .student-panel {
+    padding: 17px;
+  }
+}
+
+/* ===== Login / validation messages ===== */
+
+.form-error,
+.form-notice {
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.form-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.form-notice {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.field-error {
+  display: block;
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: -14px;
+  margin-bottom: 14px;
+  min-height: 0;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.student-form-grid .field-error {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.login-box label.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.login-box .remember-row input {
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+/* ===== Session timer, last login, staff table ===== */
+
+.session-timer {
+  margin-top: auto;
+  margin-bottom: 12px;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  background: #ffffff1f;
+  border-radius: 6px;
+}
+
+.session-timer + .logout {
+  margin-top: 0;
+}
+
+.last-visit {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.staff-table th {
+  background: #78350f;
+}
+
+.staff-table td button {
+  background: #d97706;
+  color: #fff;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.staff-table td button:hover {
+  background: #b45309;
+}
+
+.staff-table select {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
