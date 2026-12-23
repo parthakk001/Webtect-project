@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses</title>
+    <link rel="stylesheet" href="css/accountantLayout.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Hostel Accounts</h2>
+        <a class="tab" href="financialReport.html">Financial reports</a>
+        <a class="tab active" href="expenseManagement.html">Expenses</a>
+        <a class="tab" href="paymentReceipt.html">Payment receipts</a>
+        <a href="#" class="logout" onclick="return logout()">Logout</a>
+    </div>
+    <div class="content">
+        <div id="expenses" class="panel active">
+            <h1>Expense management</h1>
+
+            <form action="#" method="post" onsubmit="return saveExpense()" novalidate>
+                <input type="hidden" id="expId">
+
+                <label for="expCat">Category</label>
+                <select id="expCat">
+                    <option>Food</option>
+                    <option>Electricity</option>
+                    <option>Water</option>
+                    <option>Repairs</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="expAmount">Amount (৳)</label>
+                <input type="number" id="expAmount" min="1" required>
+
+                <label for="expDate">Date</label>
+                <input type="date" id="expDate" required>
+
+                <label for="expDesc">Description</label>
+                <input type="text" id="expDesc">
+
+                <p id="expError" class="form-message error"></p>
+
+                <button type="submit" class="btn primary" id="expSubmit">Add expense</button>
+                <button type="button" class="btn" id="expCancel" onclick="resetExpenseForm()" style="display: none;">Cancel edit</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="expBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="../../Controller/accountant/accountantCommon.js"></script>
+    <script src="../../Controller/accountant/expenseManagement.js"></script>
+</body>
+</html>

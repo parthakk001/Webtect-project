@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment receipts</title>
+    <link rel="stylesheet" href="css/accountantLayout.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Hostel Accounts</h2>
+        <a class="tab" href="financialReport.html">Financial reports</a>
+        <a class="tab" href="expenseManagement.html">Expenses</a>
+        <a class="tab active" href="paymentReceipt.html">Payment receipts</a>
+        <a href="#" class="logout" onclick="return logout()">Logout</a>
+    </div>
+    <div class="content">
+        <!-- 3. Payment Receipt  -->
+        <div id="receipts" class="panel active">
+            <h1>Payment receipts</h1>
+
+            <form action="#" method="post" onsubmit="return savePayment()" novalidate>
+                <label for="stuName">Student name</label>
+                <input type="text" id="stuName" required>
+
+                <label for="stuId">Student ID</label>
+                <input type="text" id="stuId" required>
+
+                <label for="stuRoom">Room no.</label>
+                <input type="text" id="stuRoom">
+
+                <label for="payMonthSel">Fee month</label>
+
+
+                <select id="payMonthSel">
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+
+                <label for="payYear">Fee year</label>
+
+                <input type="number" id="payYear" min="2000" max="2100" required>
+
+
+                <label for="payAmount">Amount (৳)</label>
+
+                <input type="number" id="payAmount" min="1" required>
+
+                <label for="payMethod">Payment method</label>
+                <select id="payMethod">
+                    <option>Cash</option>
+                    <option>bKash</option>
+                    <option>Nagad</option>
+                    <option>Bank transfer</option>
+                </select>
+
+                <label for="payDate">Payment date</label>
+                <input type="date" id="payDate" required>
+
+                <p id="payError" class="form-message error"></p>
+
+                <button type="submit" class="btn primary">Save payment &amp; generate receipt</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Receipt no.</th>
+                        <th>Student</th>
+                        <th>Fee month</th>
+                        <th>Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="payBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="../../Controller/accountant/accountantCommon.js"></script>
+    <script src="../../Controller/accountant/paymentReceipt.js"></script>
+</body>
+</html>
