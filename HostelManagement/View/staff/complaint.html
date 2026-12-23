@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/complaint.css">
+</head>
+<body>
+    <div class="p">
+        <h1>Complain of staff</h1>
+        <form action="#" method="post" onsubmit="return comInfo()">
+            <div class="c1">
+                <label for="id">Staff Id</label>
+                <input type="text" id="id" name="sid" placeholder="12-34567-8">
+            </div>
+            <div class="c2">
+                <label for="rn">room number</label>
+                <input type="number" id="rn" name="rn">
+            </div>
+            <div class="c3">
+                <label for="sc">Staff complain</label>
+                <textarea id="sc" name="sc" rows="15" cols="70" placeholder="Write in english not bangla"></textarea>
+            </div>
+            <div class="er1">
+            </div>
+            <div class="c4">
+                <input type="submit" value="Post-dashboard">
+            </div>
+            <div class="c5">
+                <a href="staffDashboard.html">go to back</a>
+            </div>
+        </form>
+    </div>
+    <script src="../../Controller/staff/complaint.js"></script>
+</body>
+</html>

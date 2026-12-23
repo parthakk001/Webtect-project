@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/roomInspection.css">
+</head>
+<body>
+    <div class="pa">
+        <h1>Room Inspection</h1>
+        <form action="#" method="post" onsubmit="return createroomInfo()">
+            <div class="ch1">
+                <label for="id">Staff Id</label>
+                <input type="text" id="id" name="sid" placeholder="12-34567-8">
+            </div>
+            <div class="ch2">
+                <label for="trn">total room number</label>
+                <input type="number" id="trn" name="rn" oninput="createRooms()">
+            </div>
+            <div class="ch3" id="roomContainer"></div>
+            <div class="er2"></div>
+            <div class="ch4">
+                <input type="submit" value="Post-in-dashboard">
+            </div>
+            <div class="ch5">
+                <a href="staffDashboard.html">go to back</a>
+            </div>
+        </form>
+    </div>
+    <script src="../../Controller/staff/roomInspection.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="css/staffDashboard.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="header">
+            <h1>Staff Dashboard</h1>
+            <nav class="navbar">
+
+                <a href="checkInOut.html" class="nav-btn1">
+                Student Check-in / Check-out
+                </a>
+
+                <a href="complaint.html" class="nav-btn2">
+                Complaint Handling
+                </a>
+
+                <a href="roomInspection.html" class="nav-btn3">
+                Room Inspection
+                </a>
+
+            </nav>
+        </header>
+        <main class="main-content">
+            <p>Hello staff in this hostail. I know you work very hard.Enjoy this nice day .</p>
+                    <h2>Check-in / Check-out</h2>
+            <table border="1" width="100%"><thead><tr><th>Student</th><th>ID</th><th>Room</th><th>Check-in</th><th>Check-out</th></tr></thead><tbody id="checkList"></tbody></table>
+
+            <h2>Complaints</h2>
+            <table border="1" width="100%"><thead><tr><th>Staff ID</th><th>Room</th><th>Complaint</th></tr></thead><tbody id="complaintList"></tbody></table>
+
+            <h2>Room Inspection</h2>
+            <table border="1" width="100%"><thead><tr><th>Staff ID</th><th>Room</th><th>Start</th><th>End</th></tr></thead><tbody id="roomList"></tbody></table>
+        </main>
+
+    </div>
+
+    <script src="../../Controller/staff/staffDashboard.js"></script>
+</body>
+</html>

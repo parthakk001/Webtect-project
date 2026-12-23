@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/checkInOut.css">
+</head>
+<body>
+    <div class="par">
+        <h1>Check-in and check-out box</h1>
+        <form action="#" method="post" onsubmit="return CheckInfo()">
+            <div class="chi1">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                placeholder="Enter student name">
+            </div>
+            <div class="chi2">
+                <label for="studentID">Student Id</label>
+                <input type="text" id="studentID"
+                placeholder="Enter student ID">
+            </div>
+            <div class="chi3">
+                <label for="rn">Room number</label>
+                <input type="number" id="rn"
+                placeholder="Enter room number">
+            </div>
+            <div class="chi4">
+                <label for="cit">Check-in</label>
+                <input type="time" id="cit" name="cit">
+            </div>
+            <div class="chi5">
+                <input type="checkbox" id="yon" name="yon" onchange="Scou()">
+                <label for="yon">If student want to leave</label>
+            </div>
+            <div class="chi6">
+                <!-- <label for="cot">Check-out</label>
+                <input type="time" id="cot" name="cot"> -->
+            </div>
+            <div class="er3"></div>
+            <div class="chi7">
+                <input type="submit" value="submit-dashboard">
+                <a href="staffDashboard.html">go to back</a>
+            </div>
+        </form>
+    </div>
+    <script src="../../Controller/staff/checkInOut.js"></script>
+</body>
+</html>
