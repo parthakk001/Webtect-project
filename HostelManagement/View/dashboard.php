@@ -1,10 +1,20 @@
 <?php
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/../Model/auth.php";
 require_once __DIR__ . "/partials.php";
 
 // One dashboard for both roles: the page shows the student or the staff version
 $role = $_SESSION["role"] ?? "student";
 require_login($role);
+
+// Manager and accountant have their own dashboards
+if ($role === "manager") {
+    header("Location: manager/managerDashboard.html");
+    exit;
+}
+if ($role === "accountant") {
+    header("Location: accountant/financialReport.html");
+    exit;
+}
 
 $name = $_SESSION["full_name"];
 $lastVisit = $_SESSION["last_visit"] ?? "";
@@ -17,8 +27,8 @@ $lastVisit = $_SESSION["last_visit"] ?? "";
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= $role === "student" ? "Student Dashboard" : "Staff Dashboard" ?></title>
     <link rel="stylesheet" href="style.css">
-    <script src="session.js" defer></script>
-    <script src="<?= $role === "student" ? "student.js" : "staff.js" ?>" defer></script>
+    <script src="../Controller/session.js" defer></script>
+    <script src="../Controller/<?= $role === "student" ? "student.js" : "staff.js" ?>" defer></script>
 </head>
 
 <body class="dashboard-body">
@@ -84,7 +94,7 @@ $lastVisit = $_SESSION["last_visit"] ?? "";
             <div class="summary-card">
                 <h3>Check-in / Check-out</h3>
                 <p>Manage student entry and departure records.</p>
-                <a href="#checkin">View Details</a>
+                <a href="staff/checkInOut.html">Open</a>
             </div>
 
             <div class="summary-card">
@@ -96,24 +106,7 @@ $lastVisit = $_SESSION["last_visit"] ?? "";
             <div class="summary-card">
                 <h3>Room Inspection</h3>
                 <p>Review cleanliness and maintenance.</p>
-                <a href="#inspection">Inspect Rooms</a>
-            </div>
-        </section>
-
-        <section class="management-section" id="checkin">
-            <h2>Check-in / Check-out Management</h2>
-            <p>Student entry and departure information.</p>
-
-            <div class="staff-info">
-                <p><strong>Student Name:</strong> Sample Student</p>
-                <p><strong>Room Number:</strong> 205</p>
-                <p><strong>Check-in Time:</strong> 09:00 AM</p>
-                <p><strong>Check-out Time:</strong> 05:00 PM</p>
-            </div>
-
-            <div class="action-links">
-                <a href="#checkin">Record Check-in</a>
-                <a href="#checkin">Record Check-out</a>
+                <a href="staff/roomInspection.html">Inspect Rooms</a>
             </div>
         </section>
 
@@ -141,23 +134,6 @@ $lastVisit = $_SESSION["last_visit"] ?? "";
 
             <p id="noStaffComplaints" class="empty-note" hidden>No complaints have been submitted yet.</p>
             <p id="staffMessage" class="student-message" role="status"></p>
-        </section>
-
-        <section class="management-section" id="inspection">
-            <h2>Room Inspection</h2>
-            <p>Review room cleanliness and maintenance issues.</p>
-
-            <div class="staff-info">
-                <p><strong>Room Number:</strong> 205</p>
-                <p><strong>Cleanliness:</strong> Needs Inspection</p>
-                <p><strong>Maintenance:</strong> Water Supply</p>
-                <p><strong>Repair Status:</strong> Pending</p>
-            </div>
-
-            <div class="action-links">
-                <a href="#inspection">Inspect Room</a>
-                <a href="#inspection">Update Inspection</a>
-            </div>
         </section>
 
 <?php } ?>

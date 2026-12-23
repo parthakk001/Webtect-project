@@ -1,6 +1,7 @@
 <?php
 header("Content-Type: application/json");
-require "../config/db.php";
+require_once __DIR__ . '/../config/db.php';
+requireStaff();
 
 $name     = trim($_POST["studentName"] ?? "");
 $id       = trim($_POST["studentID"] ?? "");

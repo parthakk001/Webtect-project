@@ -13,9 +13,10 @@ function render_sidebar($role, $active) {
         $title = "Staff Portal";
         $links = [
             "dashboard"  => ["dashboard.php", "Dashboard"],
-            "checkin"    => ["dashboard.php#checkin", "Check-in / Check-out"],
+            "checkin"    => ["staff/checkInOut.html", "Check-in / Check-out"],
             "complaints" => ["dashboard.php#complaints", "Complaints"],
-            "inspection" => ["dashboard.php#inspection", "Room Inspection"],
+            "inspection" => ["staff/roomInspection.html", "Room Inspection"],
+            "records"    => ["staff/staffDashboard.html", "Staff Records"],
         ];
     }
     $remaining = SESSION_TIMEOUT - (time() - $_SESSION["last_activity"]);
@@ -31,7 +32,7 @@ function render_sidebar($role, $active) {
             Session ends in
             <strong id="sessionTimer" data-remaining="<?= (int) $remaining ?>" data-role="<?= e($role) ?>">--:--</strong>
         </div>
-        <a href="logout.php" class="logout">Logout</a>
+        <a href="../Model/logout.php" class="logout">Logout</a>
     </aside>
     <?php
 }

@@ -1,6 +1,6 @@
 <?php
-require "../auth/checkSession.php";
-require "../config/db.php";
+require_once __DIR__ . '/../config/db.php';
+requireAccountant();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id = $_POST["id"] ?? "";

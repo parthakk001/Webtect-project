@@ -1,6 +1,6 @@
 <?php
-require "../auth/checkSession.php";
-require "../config/db.php";
+require_once __DIR__ . '/../config/db.php';
+requireAccountant();
 
 $key = $_GET["key"] ?? "";   // 2026, 2026-12 or 2026-12-21
 if (!preg_match("/^20[0-9]{2}(-(0[1-9]|1[0-2])(-[0-9]{2})?)?$/", $key)) {

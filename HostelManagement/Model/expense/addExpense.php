@@ -1,5 +1,5 @@
 <?php
-require "validateExpense.php";
+require __DIR__ . "/validateExpense.php";
 
 $sql = "INSERT INTO expenses (category, amount, expense_date, description) VALUES (?, ?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);

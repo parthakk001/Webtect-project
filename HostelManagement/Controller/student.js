@@ -85,7 +85,7 @@ function renderRoomDetails() {
     var select = document.getElementById("roomSelect");
     if (!details && !select) return;
 
-    ajax("GET", "api_room.php", null, function (data) {
+    ajax("GET", "../Model/api_room.php", null, function (data) {
         if (data.error) {
             if (details) details.innerHTML = "<p></p>";
             if (details) details.firstChild.textContent = data.error;
@@ -155,7 +155,7 @@ function saveRoomAssignment(event) {
     }
     if (!ok) return;
 
-    ajax("POST", "api_room.php", { room_id: roomId, bed_number: bed }, function (result, status) {
+    ajax("POST", "../Model/api_room.php", { room_id: roomId, bed_number: bed }, function (result, status) {
         if (result.success) {
             showStudentMessage("roomMessage", result.message, "success");
             renderRoomDetails();
@@ -177,7 +177,7 @@ function renderPaymentStatus() {
     var body = document.getElementById("paymentRows");
     if (!body) return;
 
-    ajax("GET", "api_payments.php", null, function (data) {
+    ajax("GET", "../Model/api_payments.php", null, function (data) {
         if (data.error) {
             showStudentMessage("paymentMessage", data.error, "error");
             return;
@@ -206,7 +206,7 @@ function renderComplaints() {
     var body = document.getElementById("complaintRows");
     if (!body) return;
 
-    ajax("GET", "api_complaints.php", null, function (data) {
+    ajax("GET", "../Model/api_complaints.php", null, function (data) {
         if (data.error) {
             showStudentMessage("complaintMessage", data.error, "error");
             return;
@@ -248,7 +248,7 @@ function submitComplaint(event) {
     }
     if (!ok) return;
 
-    ajax("POST", "api_complaints.php", { category: category, description: description }, function (result) {
+    ajax("POST", "../Model/api_complaints.php", { category: category, description: description }, function (result) {
         if (result.success) {
             document.getElementById("complaintForm").reset();
             setText("descCount", "0");
@@ -270,18 +270,18 @@ function submitComplaint(event) {
 function renderDashboardSummary() {
     if (!document.getElementById("sumRoom")) return;
 
-    ajax("GET", "api_room.php", null, function (data) {
+    ajax("GET", "../Model/api_room.php", null, function (data) {
         if (data.error) { setText("sumRoom", "-"); return; }
         setText("sumRoom", data.assignment
             ? data.assignment.room_number + " (" + data.assignment.building + ")"
             : "Not assigned");
     });
 
-    ajax("GET", "api_payments.php", null, function (data) {
+    ajax("GET", "../Model/api_payments.php", null, function (data) {
         setText("sumDue", data.error ? "-" : data.totals.due);
     });
 
-    ajax("GET", "api_complaints.php", null, function (data) {
+    ajax("GET", "../Model/api_complaints.php", null, function (data) {
         if (data.error) { setText("sumComplaints", "-"); return; }
         var open = data.complaints.filter(function (c) { return c.status !== "Resolved"; }).length;
         setText("sumComplaints", open);

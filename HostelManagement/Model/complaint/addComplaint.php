@@ -1,6 +1,7 @@
 <?php
 header("Content-Type: application/json");
-require "../config/db.php";
+require_once __DIR__ . '/../config/db.php';
+requireStaff();
 
 $staffId   = trim($_POST["staffId"] ?? "");
 $room      = trim($_POST["room"] ?? "");
@@ -11,7 +12,7 @@ if ($staffId == "" || $room == "" || $complaint == "") {
     exit;
 }
 
-$stmt = $conn->prepare("INSERT INTO complaints (staff_id, room_no, complaint) VALUES (?, ?, ?)");
+$stmt = $conn->prepare("INSERT INTO staff_complaints (staff_id, room_no, complaint) VALUES (?, ?, ?)");
 $stmt->bind_param("sss", $staffId, $room, $complaint);
 $stmt->execute();
 

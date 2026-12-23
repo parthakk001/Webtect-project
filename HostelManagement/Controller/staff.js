@@ -48,7 +48,7 @@ function loadStaffComplaints() {
     var body = document.getElementById("staffComplaintRows");
     if (!body) return;
 
-    ajax("GET", "api_staff_complaints.php", null, function (data) {
+    ajax("GET", "../Model/api_staff_complaints.php", null, function (data) {
         if (data.error) {
             showStaffMessage(data.error, "error");
             return;
@@ -100,7 +100,7 @@ function loadStaffComplaints() {
 }
 
 function updateStatus(id, status) {
-    ajax("POST", "api_staff_complaints.php", { complaint_id: id, status: status }, function (result) {
+    ajax("POST", "../Model/api_staff_complaints.php", { complaint_id: id, status: status }, function (result) {
         if (result.success) {
             showStaffMessage(result.message, "success");
             loadStaffComplaints();

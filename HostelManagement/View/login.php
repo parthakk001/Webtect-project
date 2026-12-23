@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . "/auth.php";
-require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/../Model/auth.php";
+require_once __DIR__ . "/../Model/db.php";
 
 // Which login page is this? (student or staff)
 $role = $_POST["role"] ?? ($_GET["role"] ?? "student");
-if (!in_array($role, ["student", "staff"], true)) {
+if (!in_array($role, ["student", "staff", "manager", "accountant"], true)) {
     $role = "student";
 }
 
@@ -25,6 +25,18 @@ $pages = [
         "title"   => "Staff Login",
         "welcome" => "Welcome back! Access your hostel staff portal.",
         "idLabel" => "Staff ID",
+        "class"   => "staff-login"
+    ],
+    "manager" => [
+        "title"   => "Manager Login",
+        "welcome" => "Login to manage students, rooms and payments.",
+        "idLabel" => "Manager ID",
+        "class"   => "staff-login"
+    ],
+    "accountant" => [
+        "title"   => "Accountant Login",
+        "welcome" => "Login to manage income, expenses and receipts.",
+        "idLabel" => "Accountant ID",
         "class"   => "staff-login"
     ]
 ];
@@ -166,6 +178,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <script>
         var idLabel = <?= json_encode($page["idLabel"]) ?>;
     </script>
-    <script src="login.js"></script>
+    <script src="../Controller/login.js"></script>
 </body>
 </html>
