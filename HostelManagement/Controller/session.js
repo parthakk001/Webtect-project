@@ -17,7 +17,7 @@
         left--;
         if (left <= 0) {
             clearInterval(timer);
-            window.location.href = "logout.php?expired=1&role=" + role;
+            window.location.href = "../Model/logout.php?expired=1&role=" + role;
         } else {
             show();
         }

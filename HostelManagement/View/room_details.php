@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/auth.php";
+require_once __DIR__ . "/../Model/auth.php";
 require_once __DIR__ . "/partials.php";
 require_login("student");
 ?>
@@ -11,8 +11,8 @@ require_login("student");
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title>Student Room Details</title>
     <link rel="stylesheet" href="style.css">
-    <script src="session.js" defer></script>
-    <script src="student.js" defer></script>
+    <script src="../Controller/session.js" defer></script>
+    <script src="../Controller/student.js" defer></script>
 </head>
 
 <body class="dashboard-body">

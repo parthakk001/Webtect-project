@@ -1,20 +1,7 @@
 <?php
-<<<<<<< HEAD
-$conn = new mysqli("localhost", "root", "", "hostel_emp_db");
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-=======
-// Common setup: MySQL connection + helper function. Shob Model file eta require kore.
-
-const DB_HOST = 'localhost';
-const DB_USER = 'root';
-const DB_PASS = '';
-const DB_NAME = 'hostel_management';
-
-// Ekhon login localStorage (auth.js) diye hoy, PHP session nai, tai false.
-// PHP login banale $_SESSION['manager_id'] set kore eta true korben. Live server e false rakhben na.
-const REQUIRE_LOGIN = false;
+// Common setup for the JSON model files (manager, staff, accountant).
+// Connection comes from Model/db.php, login/session from Model/auth.php.
+require_once __DIR__ . '/../auth.php';
 
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
@@ -33,68 +20,30 @@ set_exception_handler(function ($e) {
     respond(false, 'Server error. Please try again.');
 });
 
-session_set_cookie_params(0, '/; samesite=Lax', '', false, true);
-session_start();
+require_once __DIR__ . '/../db.php';
 
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-// Database ar table na thakle nijei banay, alada kono SQL file lage na
 function db()
 {
-    static $conn = null;
-    if ($conn !== null) return $conn;
-
-    $conn = new mysqli(DB_HOST, DB_USER, DB_PASS);
-    $conn->set_charset('utf8mb4');
-    $conn->query('CREATE DATABASE IF NOT EXISTS ' . DB_NAME . ' CHARACTER SET utf8mb4');
-    $conn->select_db(DB_NAME);
-
-    $conn->query('CREATE TABLE IF NOT EXISTS students (
-        student_id VARCHAR(30) PRIMARY KEY,
-        full_name VARCHAR(100) NOT NULL,
-        email VARCHAR(150),
-        phone VARCHAR(20),
-        gender VARCHAR(20),
-        dob DATE NULL,
-        department VARCHAR(100),
-        admission_date DATE NULL,
-        guardian_name VARCHAR(100),
-        guardian_phone VARCHAR(20),
-        address VARCHAR(255)
-    ) ENGINE=InnoDB');
-
-    $conn->query('CREATE TABLE IF NOT EXISTS rooms (
-        room_id VARCHAR(30) PRIMARY KEY,
-        room_number VARCHAR(20) NOT NULL,
-        building VARCHAR(100) NOT NULL,
-        floor_number INT NOT NULL,
-        room_type VARCHAR(30) NOT NULL,
-        room_status VARCHAR(30) NOT NULL
-    ) ENGINE=InnoDB');
-
-    $conn->query('CREATE TABLE IF NOT EXISTS payments (
-        payment_id VARCHAR(30) PRIMARY KEY,
-        student_id VARCHAR(30) NOT NULL,
-        student_name VARCHAR(100) NOT NULL,
-        fee_month VARCHAR(30) NOT NULL,
-        total_fee DECIMAL(10,2) NOT NULL,
-        paid_amount DECIMAL(10,2) NOT NULL,
-        due_amount DECIMAL(10,2) NOT NULL,
-        payment_date DATE NOT NULL,
-        payment_method VARCHAR(30) NOT NULL,
-        payment_status VARCHAR(30) NOT NULL,
-        FOREIGN KEY (student_id) REFERENCES students(student_id)
-    ) ENGINE=InnoDB');
-
+    global $conn;
     return $conn;
 }
 
 function requireManager()
 {
-    if (REQUIRE_LOGIN && !isset($_SESSION['manager_id'])) {
+    if (!has_role('manager')) {
         http_response_code(401);
         respond(false, 'Please log in first.');
     }
+}
+
+function requireStaff()
+{
+    if (!has_role('staff')) json_out(['error' => 'Please log in as staff.'], 401);
+}
+
+function requireAccountant()
+{
+    if (!has_role('accountant')) json_out(['login' => false], 401);
 }
 
 function requirePost()
@@ -216,5 +165,4 @@ function paymentFields()
     $row['payment_status'] = $paid == 0 ? 'Pending' : ($paid == $total ? 'Paid' : 'Partial');
     if (!exists('students', 'student_id', $row['student_id'])) respond(false, 'Student ID does not exist.');
     return $row;
->>>>>>> 73e78df6045aa08906d0866c311d7144f6d0e7a6
 }

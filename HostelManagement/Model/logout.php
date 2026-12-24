@@ -2,7 +2,7 @@
 session_start();
 
 $role = $_SESSION["role"] ?? ($_GET["role"] ?? "student");
-if (!in_array($role, ["student", "staff"], true)) {
+if (!in_array($role, ["student", "staff", "manager", "accountant"], true)) {
     $role = "student";
 }
 
@@ -16,5 +16,5 @@ session_destroy();
 
 // The "remember my ID" cookie is kept on purpose, so the login box can still be pre-filled.
 $flag = isset($_GET["expired"]) ? "expired=1" : "loggedout=1";
-header("Location: login.php?role=" . urlencode($role) . "&" . $flag);
+header("Location: ../View/login.php?role=" . urlencode($role) . "&" . $flag);
 exit;

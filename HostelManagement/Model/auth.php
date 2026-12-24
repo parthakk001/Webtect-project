@@ -54,7 +54,7 @@ function require_login($role, $json = false, $touch = true) {
 
     $idle = time() - ($_SESSION["last_activity"] ?? 0);
     if ($idle > SESSION_TIMEOUT) {
-        $expiredUrl = "logout.php?expired=1&role=" . urlencode($_SESSION["role"]);
+        $expiredUrl = "../Model/logout.php?expired=1&role=" . urlencode($_SESSION["role"]);
         if ($json) {
             json_out(["error" => "Your session expired.", "redirect" => $expiredUrl], 401);
         }
@@ -73,6 +73,15 @@ function require_login($role, $json = false, $touch = true) {
     if ($touch) {
         $_SESSION["last_activity"] = time();
     }
+}
+
+// True if a user with this role is logged in and the session has not expired
+function has_role($role) {
+    if (($_SESSION["role"] ?? "") !== $role || time() - ($_SESSION["last_activity"] ?? 0) > SESSION_TIMEOUT) {
+        return false;
+    }
+    $_SESSION["last_activity"] = time();
+    return true;
 }
 
 // Every POST sent by AJAX must carry a valid CSRF token

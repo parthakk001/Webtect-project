@@ -7,7 +7,7 @@
    ========================================================= */
 
 var MODEL_PATH = "../../Model/";      // View/manager/ theke Model/ er path
-var LOGIN_PAGE = "../login.html";     // View/login.html
+var LOGIN_PAGE = "../login.php?role=manager";     // View/login.php
 var REQUIRE_LOGIN = true;             // development e login chara test korte false koro
 
 

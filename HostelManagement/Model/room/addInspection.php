@@ -1,6 +1,7 @@
 <?php
 header("Content-Type: application/json");
-require "../config/db.php";
+require_once __DIR__ . '/../config/db.php';
+requireStaff();
 
 $staffId = trim($_POST["staffId"] ?? "");
 $rooms   = json_decode($_POST["rooms"] ?? "", true);   // JSON text -> PHP array

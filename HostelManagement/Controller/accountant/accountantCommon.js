@@ -34,7 +34,7 @@ async function sendRequest(path, data) {
     let result = await response.json();
 
     if (result.login === false) {
-        window.location.href = "../login.html";
+        window.location.href = "../login.php?role=accountant";
         return null;
     }
 
@@ -47,7 +47,7 @@ async function sendRequest(path, data) {
 
 function logout() {
     fetch(MODEL + "auth/accountantLogout.php").then(function () {
-        window.location.href = "../login.html";
+        window.location.href = "../login.php?role=accountant";
     });
     return false;
 }

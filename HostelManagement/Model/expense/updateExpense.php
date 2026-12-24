@@ -1,5 +1,5 @@
 <?php
-require "validateExpense.php";
+require __DIR__ . "/validateExpense.php";
 
 $id = $_POST["id"] ?? 0;
 
