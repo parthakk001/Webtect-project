@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . "/config.php";
 
-// Make MySQL errors throw exceptions so we can handle them in one place
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
